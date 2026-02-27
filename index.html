@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Opinion Matters - Survey</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 600px;
+            width: 100%;
+            padding: 40px;
+            transition: all 0.3s ease;
+        }
+
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.2em;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        /* Registration form styles */
+        .registration-section {
+            background: linear-gradient(145deg, #f6f9fc, #edf2f7);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 2px solid #667eea;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .registration-title {
+            color: #2d3748;
+            font-size: 1.3em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #4a5568;
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .input-group input.error {
+            border-color: #fc8181;
+            background-color: #fff5f5;
+            animation: shake 0.3s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .input-group.success input {
+            border-color: #48bb78;
+            background-color: #f0fff4;
+        }
+
+        .error-message {
+            color: #e53e3e;
+            font-size: 0.85em;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .success-message {
+            color: #48bb78;
+            font-size: 0.85em;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .user-info-bar {
+            background: linear-gradient(145deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 50px;
+            margin-bottom: 25px;
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            animation: slideDown 0.5s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .user-info-bar.show {
+            display: flex;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2em;
+            font-weight: bold;
+            border: 2px solid white;
+        }
+
+        .user-details {
+            line-height: 1.4;
+        }
+
+        .user-name {
+            font-weight: 700;
+            font-size: 1.1em;
+        }
+
+        .user-email {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        .logout-btn {
+            background: rgba(255,255,255,0.2);
+            border: 2px solid white;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 0.9em;
+        }
+
+        .logout-btn:hover {
+            background: white;
+            color: #667eea;
+            transform: scale(1.05);
+        }
+
+        .survey-form {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .question-item {
+            background-color: #f9f9ff;
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+            transition: all 0.3s;
+        }
+
+        .question-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        }
+
+        .question-item.answered {
+            border-left-color: #48bb78;
+            background: linear-gradient(145deg, #f0fff4, #f9f9ff);
+        }
+
+        .question-text {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 15px;
+        }
+
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            background: white;
+            padding: 8px 15px;
+            border-radius: 30px;
+            border: 1px solid #e0e0e0;
+            transition: all 0.2s;
+        }
+
+        .option:hover {
+            background: #667eea;
+            border-color: #667eea;
+            color: white;
+            transform: scale(1.02);
+        }
+
+        .option.selected {
+            background: #667eea;
+            border-color: #667eea;
+            color: white;
+        }
+
+        .option input[type="radio"] {
+            accent-color: #667eea;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        button::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 5px;
+            height: 5px;
+            background: rgba(255,255,255,0.5);
+            opacity: 0;
+            border-radius: 100%;
+            transform: scale(1, 1) translate(-50%);
+            transform-origin: 50% 50%;
+        }
+
+        button:hover:not(:disabled) {
+            background: #764ba2;
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active:not(:disabled) {
+            transform: scale(0.98);
+        }
+
+        button:disabled {
+            background: #cbd5e0;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .results-section {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px dashed #ccc;
+        }
+
+        .results-title {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            text-align: center;
+        }
+
+        .result-item {
+            background: #f0f0f0;
+            margin: 10px 0;
+            padding: 10px 15px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            word-break: break-word;
+            transition: all 0.3s;
+        }
+
+        .result-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .result-question {
+            font-weight: 600;
+            color: #555;
+            flex: 2;
+        }
+
+        .result-answer {
+            background: #667eea;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-weight: 500;
+            flex: 1;
+            text-align: center;
+            margin-left: 10px;
+        }
+
+        .no-data {
+            text-align: center;
+            color: #999;
+            font-style: italic;
+            padding: 20px;
+        }
+
+        .reset-btn {
+            background: transparent;
+            color: #ff6b6b;
+            border: 2px solid #ff6b6b;
+            padding: 8px 15px;
+            font-size: 0.9em;
+            margin-top: 10px;
+            display: inline-block;
+            width: auto;
+        }
+
+        .reset-btn:hover:not(:disabled) {
+            background: #ff6b6b;
+            color: white;
+            transform: scale(1.02);
+        }
+
+        .register-btn {
+            background: #48bb78;
+            width: 100%;
+            margin-top: 0;
+        }
+
+        .register-btn:hover:not(:disabled) {
+            background: #38a169;
+        }
+
+        .email-status {
+            text-align: center;
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 10px;
+            display: none;
+            animation: slideDown 0.3s ease;
+        }
+
+        .email-status.success {
+            background: #c6f6d5;
+            color: #22543d;
+            display: block;
+        }
+
+        .email-status.error {
+            background: #fed7d7;
+            color: #742a2a;
+            display: block;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: #f7fafc;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .stat-label {
+            color: #718096;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px;
+            }
+            .options {
+                flex-direction: column;
+            }
+            .result-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            .result-answer {
+                margin-left: 0;
+                width: 100%;
+            }
+            .user-info-bar {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+                border-radius: 20px;
+            }
+            .user-info {
+                flex-direction: column;
+                text-align: center;
+            }
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🗣️ YOUR OPINION MATTERS</h1>
+        <p class="subtitle">Help us understand public opinion. Your voice is important!</p>
+
+        <!-- Email status message -->
+        <div id="emailStatus" class="email-status"></div>
+
+        <!-- Progress Bar -->
+        <div class="progress-bar">
+            <div id="progressFill" class="progress-fill"></div>
+        </div>
+
+        <!-- Statistics -->
+        <div class="stats-container">
+            <div class="stat-card">
+                <div id="totalRegistrations" class="stat-number">0</div>
+                <div class="stat-label">Total Registrations</div>
+            </div>
+            <div class="stat-card">
+                <div id="totalSurveys" class="stat-number">0</div>
+                <div class="stat-label">Completed Surveys</div>
+            </div>
+        </div>
+
+        <!-- Registration form -->
+        <div id="registrationForm" class="registration-section">
+            <div class="registration-title">
+                <span>📝</span>
+                <span>Participant Registration</span>
+            </div>
+            <div class="input-group">
+                <label for="name">Your Full Name *</label>
+                <input type="text" id="name" placeholder="Enter your full name" autocomplete="off">
+                <div id="nameError" class="error-message">Please enter your name (minimum 2 characters)</div>
+                <div id="nameSuccess" class="success-message">✓ Name looks good!</div>
+            </div>
+            <div class="input-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" placeholder="your.email@example.com" autocomplete="off">
+                <div id="emailError" class="error-message">Please enter a valid email address</div>
+                <div id="emailSuccess" class="success-message">✓ Valid email format!</div>
+            </div>
+            <button id="registerBtn" class="register-btn">🔐 Register & Continue</button>
+        </div>
+
+        <!-- Current user info -->
+        <div id="userInfoBar" class="user-info-bar">
+            <div class="user-info">
+                <div id="userAvatar" class="user-avatar"></div>
+                <div class="user-details">
+                    <div id="displayName" class="user-name"></div>
+                    <div id="displayEmail" class="user-email"></div>
+                </div>
+            </div>
+            <button id="logoutBtn" class="logout-btn">Logout</button>
+        </div>
+
+        <!-- Survey form (initially hidden) -->
+        <form id="surveyForm" class="survey-form" style="display: none;">
+            <div class="question-item" id="question1">
+                <div class="question-text">1. Are you satisfied with the current government?</div>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q1" value="Yes, completely satisfied"> Yes, completely
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q1" value="Somewhat satisfied"> Somewhat satisfied
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q1" value="Not very satisfied"> Not very satisfied
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q1" value="Not satisfied at all"> Not at all
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q1" value="Difficult to answer"> Difficult to answer
+                    </label>
+                </div>
+            </div>
+
+            <div class="question-item" id="question2">
+                <div class="question-text">2. Are you satisfied with your current salary?</div>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q2" value="Yes, completely satisfied"> Yes, completely
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q2" value="Would like more"> Would like more
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q2" value="Not satisfied, looking for extra work"> Not satisfied
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q2" value="Catastrophically insufficient"> Catastrophically low
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q2" value="I don't work / Other"> Don't work
+                    </label>
+                </div>
+            </div>
+
+            <div class="question-item" id="question3">
+                <div class="question-text">3. Are you considering moving to another country for permanent residence?</div>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q3" value="Yes, actively planning"> Yes, planning
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q3" value="Considering as an option"> Considering
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q3" value="No, I'm satisfied here"> No, staying
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q3" value="Already moved"> Already moved
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q3" value="Haven't thought about it"> Haven't thought
+                    </label>
+                </div>
+            </div>
+
+            <button type="button" id="submitBtn">✅ Submit Answers</button>
+        </form>
+
+        <div class="results-section">
+            <h3 class="results-title">📋 Latest Saved Responses</h3>
+            <div id="resultsContainer">
+                <div class="no-data">No responses yet. Register and take the survey.</div>
+            </div>
+            <button class="reset-btn" id="resetBtn" type="button" disabled>🗑️ Clear Results</button>
+        </div>
+    </div>
+
+    <script>
+        // Keys for localStorage
+        const USER_STORAGE_KEY = 'currentUser';
+        const SURVEY_STORAGE_KEY = 'surveyResponses';
+        const REGISTRATIONS_KEY = 'totalRegistrations';
+        const EMAIL_STORAGE_KEY = 'sentEmails';
+
+        // Target email for notifications
+        const TARGET_EMAIL = 'serega.u70@yahoo.com';
+
+        // Current user
+        let currentUser = null;
+
+        // Initialize statistics
+        function updateStatistics() {
+            const registrations = JSON.parse(localStorage.getItem(REGISTRATIONS_KEY) || '[]');
+            const surveys = JSON.parse(localStorage.getItem(SURVEY_STORAGE_KEY) || '[]');
+            
+            document.getElementById('totalRegistrations').textContent = registrations.length;
+            document.getElementById('totalSurveys').textContent = surveys.length;
+        }
+
+        // Update progress bar
+        function updateProgress() {
+            if (!currentUser) return;
+            
+            const q1 = document.querySelector('input[name="q1"]:checked');
+            const q2 = document.querySelector('input[name="q2"]:checked');
+            const q3 = document.querySelector('input[name="q3"]:checked');
+            
+            let answered = 0;
+            if (q1) answered++;
+            if (q2) answered++;
+            if (q3) answered++;
+            
+            const progress = (answered / 3) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            
+            // Highlight answered questions
+            ['question1', 'question2', 'question3'].forEach((id, index) => {
+                const element = document.getElementById(id);
+                if (index === 0 && q1) element.classList.add('answered');
+                else if (index === 1 && q2) element.classList.add('answered');
+                else if (index === 2 && q3) element.classList.add('answered');
+                else element.classList.remove('answered');
+            });
+        }
+
+        // Function to show email status
+        function showEmailStatus(message, isSuccess) {
+            const statusDiv = document.getElementById('emailStatus');
+            statusDiv.textContent = message;
+            statusDiv.className = `email-status ${isSuccess ? 'success' : 'error'}`;
+            
+            // Auto hide after 5 seconds
+            setTimeout(() => {
+                statusDiv.style.display = 'none';
+            }, 5000);
+        }
+
+        // Function to send email notification
+        function sendEmailNotification(user) {
+            return new Promise((resolve, reject) => {
+                // Store in localStorage that email was sent
+                const sentEmails = JSON.parse(localStorage.getItem(EMAIL_STORAGE_KEY) || '[]');
+                
+                // Check if we already notified about this email
+                const alreadyNotified = sentEmails.some(item => 
+                    item.email === user.email
+                );
+
+                if (alreadyNotified) {
+                    resolve('Email already reported');
+                    return;
+                }
+
+                // Create email content
+                const subject = encodeURIComponent('New Survey Registration');
+                const body = encodeURIComponent(
+                    `New user registered for survey:\n\n` +
+                    `Name: ${user.name}\n` +
+                    `Email: ${user.email}\n` +
+                    `Registration Time: ${new Date(user.registeredAt).toLocaleString()}`
+                );
+
+                // Using FormSubmit.co
+                const form = document.createElement('form');
+                form.method = 'POST';
+                form.action = 'https://formsubmit.co/' + TARGET_EMAIL;
+                form.style.display = 'none';
+                
+                const fields = {
+                    'name': user.name,
+                    'email': user.email,
+                    '_subject': 'New Survey Registration',
+                    '_captcha': 'false',
+                    '_template': 'table'
+                };
+                
+                for (let [key, value] of Object.entries(fields)) {
+                    const input = document.createElement('input');
+                    input.type = 'hidden';
+                    input.name = key;
+                    input.value = value;
+                    form.appendChild(input);
+                }
+                
+                document.body.appendChild(form);
+                
+                try {
+                    form.submit();
+                    
+                    sentEmails.push({
+                        email: user.email,
+                        timestamp: new Date().toISOString()
+                    });
+                    localStorage.setItem(EMAIL_STORAGE_KEY, JSON.stringify(sentEmails));
+                    
+                    showEmailStatus('✓ Registration email sent to administrator', true);
+                    
+                    setTimeout(() => {
+                        document.body.removeChild(form);
+                    }, 1000);
+                    
+                    resolve('Email sent via FormSubmit');
+                } catch (error) {
+                    showEmailStatus('✓ Registration complete (email client will open)', true);
+                    window.location.href = `mailto:${TARGET_EMAIL}?subject=${subject}&body=${body}`;
+                    resolve('Email client opened');
+                }
+            });
+        }
+
+        // Function to load user data
+        function loadUser() {
+            const saved = localStorage.getItem(USER_STORAGE_KEY);
+            if (saved) {
+                try {
+                    currentUser = JSON.parse(saved);
+                    return currentUser;
+                } catch (e) {
+                    console.error('Error loading user', e);
+                }
+            }
+            return null;
+        }
+
+        // Function to save user
+        function saveUser(user) {
+            localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(user));
+            currentUser = user;
+            
+            // Save to registrations
+            const registrations = JSON.parse(localStorage.getItem(REGISTRATIONS_KEY) || '[]');
+            registrations.push(user);
+            localStorage.setItem(REGISTRATIONS_KEY, JSON.stringify(registrations));
+        }
+
+        // Function to logout user
+        function logoutUser() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem(USER_STORAGE_KEY);
+                currentUser = null;
+                updateUIBasedOnAuth();
+                
+                // Clear survey form
+                document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                    radio.checked = false;
+                });
+                
+                // Update progress
+                updateProgress();
+                
+                showEmailStatus('✓ You have been logged out', true);
+            }
+        }
+
+        // Email validation
+        function isValidEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        // Name validation
+        function isValidName(name) {
+            return name && name.trim().length >= 2;
+        }
+
+        // Registration function
+        async function registerUser() {
+            const nameInput = document.getElementById('name');
+            const emailInput = document.getElementById('email');
+            const nameError = document.getElementById('nameError');
+            const emailError = document.getElementById('emailError');
+            const nameSuccess = document.getElementById('nameSuccess');
+            const emailSuccess = document.getElementById('emailSuccess');
+            
+            const name = nameInput.value.trim();
+            const email = emailInput.value.trim();
+            
+            let isValid = true;
+            
+            // Validate name
+            if (!isValidName(name)) {
+                nameInput.classList.add('error');
+                nameInput.classList.remove('success');
+                nameError.classList.add('show');
+                nameSuccess.classList.remove('show');
+                isValid = false;
+            } else {
+                nameInput.classList.remove('error');
+                nameInput.classList.add('success');
+                nameError.classList.remove('show');
+                nameSuccess.classList.add('show');
+            }
+            
+            // Validate email
+            if (!isValidEmail(email)) {
+                emailInput.classList.add('error');
+                emailInput.classList.remove('success');
+                emailError.classList.add('show');
+                emailSuccess.classList.remove('show');
+                isValid = false;
+            } else {
+                emailInput.classList.remove('error');
+                emailInput.classList.add('success');
+                emailError.classList.remove('show');
+                emailSuccess.classList.add('show');
+            }
+            
+            if (isValid) {
+                // Check if email already registered
+                const registrations = JSON.parse(localStorage.getItem(REGISTRATIONS_KEY) || '[]');
+                const existingUser = registrations.find(u => u.email === email);
+                
+                if (existingUser) {
+                    showEmailStatus('This email is already registered. Please login or use different email.', false);
+                    return;
+                }
+                
+                const user = {
+                    name: name,
+                    email: email,
+                    registeredAt: new Date().toISOString()
+                };
+                
+                saveUser(user);
+                updateUIBasedOnAuth();
+                updateStatistics();
+                
+                // Send email notification
+                await sendEmailNotification(user);
+                
+                // Clear input fields
+                nameInput.value = '';
+                emailInput.value = '';
+                nameInput.classList.remove('success');
+                emailInput.classList.remove('success');
+                nameSuccess.classList.remove('show');
+                emailSuccess.classList.remove('show');
+            }
+        }
+
+        // Update UI based on auth status
+        function updateUIBasedOnAuth() {
+            const registrationForm = document.getElementById('registrationForm');
+            const userInfoBar = document.getElementById('userInfoBar');
+            const surveyForm = document.getElementById('surveyForm');
+            const resetBtn = document.getElementById('resetBtn');
+            
+            if (currentUser) {
+                // User is logged in
+                registrationForm.style.display = 'none';
+                userInfoBar.classList.add('show');
+                surveyForm.style.display = 'flex';
+                resetBtn.disabled = false;
+                
+                // Fill user info
+                document.getElementById('displayName').textContent = currentUser.name;
+                document.getElementById('displayEmail').textContent = currentUser.email;
+                document.getElementById('userAvatar').textContent = currentUser.name.charAt(0).toUpperCase();
+            } else {
+                // User is not logged in
+                registrationForm.style.display = 'block';
+                userInfoBar.classList.remove('show');
+                surveyForm.style.display = 'none';
+                resetBtn.disabled = true;
+                document.getElementById('progressFill').style.width = '0%';
+            }
+        }
+
+        // Load responses from localStorage
+        function loadResponses() {
+            const saved = localStorage.getItem(SURVEY_STORAGE_KEY);
+            if (saved) {
+                try {
+                    return JSON.parse(saved);
+                } catch (e) {
+                    console.error('Error loading data', e);
+                    return null;
+                }
+            }
+            return null;
+        }
+
+        // Save responses to localStorage
+        function saveResponses(responses) {
+            // Add user info to responses
+            if (currentUser) {
+                responses.user = {
+                    name: currentUser.name,
+                    email: currentUser.email
+                };
+            }
+            
+            // Get existing surveys or create new array
+            let surveys = JSON.parse(localStorage.getItem(SURVEY_STORAGE_KEY) || '[]');
+            surveys.push(responses);
+            localStorage.setItem(SURVEY_STORAGE_KEY, JSON.stringify(surveys));
+        }
+
+        // Display results on page
+        function displayResults() {
+            const container = document.getElementById('resultsContainer');
+            const surveys = JSON.parse(localStorage.getItem(SURVEY_STORAGE_KEY) || '[]');
+
+            if (surveys.length === 0) {
+                container.innerHTML = '<div class="no-data">No responses yet. Register and take the survey.</div>';
+                return;
+            }
+
+            // Get the latest survey
+            const latest = surveys[surveys.length - 1];
+            
+            let html = '';
+            
+            // Show user info if available
+            if (latest.user) {
+                html += `
+                    <div style="background: #667eea; color: white; padding: 15px; border-radius: 10px; margin-bottom: 15px;">
+                        <div style="font-weight: 600;">👤 ${latest.user.name}</div>
+                        <div style="font-size: 0.9em; opacity: 0.9;">📧 ${latest.user.email}</div>
+                    </div>
+                `;
+            }
+            
+            const questions = [
+                '1. Current government?',
+                '2. Your salary?',
+                '3. Moving abroad?'
+            ];
+
+            questions.forEach((q, index) => {
+                const answer = latest[`q${index + 1}`] || 'Not specified';
+                html += `
+                    <div class="result-item">
+                        <span class="result-question">${q}</span>
+                        <span class="result-answer">${answer}</span>
+                    </div>
+                `;
+            });
+
+            if (latest.timestamp) {
+                const date = new Date(latest.timestamp);
+                html += `<div style="text-align: right; margin-top: 10px; color: #999; font-size: 0.85em;">Submitted: ${date.toLocaleString()}</div>`;
+            }
+
+            container.innerHTML = html;
+        }
+
+        // Collect form data
+        function collectFormData() {
+            const q1 = document.querySelector('input[name="q1"]:checked');
+            const q2 = document.querySelector('input[name="q2"]:checked');
+            const q3 = document.querySelector('input[name="q3"]:checked');
+
+            if (!q1 || !q2 || !q3) {
+                alert('Please answer all questions!');
+                return null;
+            }
+
+            return {
+                q1: q1.value,
+                q2: q2.value,
+                q3: q3.value,
+                timestamp: new Date().toISOString()
+            };
+        }
+
+        // Initialize on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            // Load user
+            loadUser();
+            updateUIBasedOnAuth();
+            updateStatistics();
+            
+            // Show saved results
+            displayResults();
+
+            // Registration handler
+            document.getElementById('registerBtn').addEventListener('click', registerUser);
+
+            // Logout handler
+            document.getElementById('logoutBtn').addEventListener('click', logoutUser);
+
+            // Survey submit handler
+            document.getElementById('submitBtn').addEventListener('click', function() {
+                if (!currentUser) {
+                    alert('Please register first!');
+                    return;
+                }
+                
+                const formData = collectFormData();
+                
+                if (formData) {
+                    saveResponses(formData);
+                    displayResults();
+                    updateStatistics();
+                    showEmailStatus('✓ Your answers have been saved successfully!', true);
+                    
+                    // Clear radio selections
+                    document.querySelectorAll('input[type="radio"]:checked').forEach(radio => {
+                        radio.checked = false;
+                    });
+                    
+                    updateProgress();
+                }
+            });
+
+            // Reset handler
+            document.getElementById('resetBtn').addEventListener('click', function() {
+                if (!currentUser) {
+                    alert('Please register first');
+                    return;
+                }
+                
+                if (confirm('Are you sure you want to delete all saved results?')) {
+                    localStorage.removeItem(SURVEY_STORAGE_KEY);
+                    displayResults();
+                    updateStatistics();
+                    showEmailStatus('✓ All results have been cleared', true);
+                }
+            });
+
+            // Real-time validation
+            document.getElementById('name').addEventListener('input', function() {
+                const nameSuccess = document.getElementById('nameSuccess');
+                const nameError = document.getElementById('nameError');
+                
+                if (isValidName(this.value)) {
+                    this.classList.remove('error');
+                    this.classList.add('success');
+                    nameError.classList.remove('show');
+                    nameSuccess.classList.add('show');
+                } else {
+                    this.classList.remove('success');
+                    this.classList.add('error');
+                    nameSuccess.classList.remove('show');
+                    if (this.value.length > 0) {
+                        nameError.classList.add('show');
+                    }
+                }
+            });
+
+            document.getElementById('email').addEventListener('input', function() {
+                const emailSuccess = document.getElementById('emailSuccess');
+                const emailError = document.getElementById('emailError');
+                
+                if (isValidEmail(this.value)) {
+                    this.classList.remove('error');
+                    this.classList.add('success');
+                    emailError.classList.remove('show');
+                    emailSuccess.classList.add('show');
+                } else {
+                    this.classList.remove('success');
+                    this.classList.add('error');
+                    emailSuccess.classList.remove('show');
+                    if (this.value.length > 0) {
+                        emailError.classList.add('show');
+                    }
+                }
+            });
+
+            // Track radio changes for progress
+            document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                radio.addEventListener('change', updateProgress);
+            });
+
+            // Enter key for registration
+            document.getElementById('email').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    registerUser();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
